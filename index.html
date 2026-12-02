@@ -109,6 +109,9 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .pair .open img,.f.h .open img,.f.n .open img{width:100%;max-height:none}
 @media (min-width:701px){.pair{padding:0 3%;gap:4%}.f.h{width:54%}.f.n{width:32%}}
 @media (max-width:700px){.pair .f{width:94%}.f.h{width:86%}.f.n{width:72%}}
+.end .vc{margin:2.25rem 0 0;font:300 .85rem/1.4 "Manrope",system-ui,sans-serif;letter-spacing:.04em;color:#a9acb9;opacity:0;transition:opacity .6s ease}
+.end .vc.on{opacity:1}
+.vc b{font-weight:400;color:#f2f1f5;margin-left:.4em}
 @media (prefers-reduced-motion:reduce){.hero h1 span i{animation:none}.f{opacity:1;transition:none}}
 </style>
 </head>
@@ -127,10 +130,51 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 <h2>Prints and placements</h2>
 <p>Every image is available as a signed print, and the work is ready to hang in hotels, restaurants and interiors. Get in touch to arrange a consult.</p>
 <a class="mail" href="mailto:visualsverbatim@gmail.com">visualsverbatim@gmail.com</a>
+<p class="vc" id="vcw">Visitors <b id="vc">0</b></p>
 </section></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Full size photo"><img alt=""></div>
 <script>
-const IM={"1":{"f":"01-spectrum-dust","w":2400,"h":1052,"s":[640,1200,1800,2400]},"3":{"f":"03-red-ground","w":1568,"h":2361,"s":[640,1200,1568]},"4":{"f":"04-burrard-inlet-blue-hour","w":2400,"h":507,"s":[640,1200,1800,2400]},"5":{"f":"05-dragonfly","w":2400,"h":1530,"s":[640,1200,1800,2400]},"6":{"f":"06-watchful","w":2333,"h":1568,"s":[640,1200,1800,2333]},"7":{"f":"07-where-the-sea-breaks","w":2400,"h":325,"s":[640,1200,1800,2400]},"8":{"f":"08-celebration-of-light","w":2400,"h":1260,"s":[640,1200,1800,2400]},"9":{"f":"09-watchers","w":2400,"h":1342,"s":[640,1200,1800,2400]},"10":{"f":"10-fire-in-the-stream","w":1728,"h":2156,"s":[640,1200,1728]},"11":{"f":"11-lions-gate","w":2324,"h":1570,"s":[640,1200,1800,2324]},"12":{"f":"12-through-the-branches","w":1295,"h":2576,"s":[640,1200,1295]},"13":{"f":"13-crimson","w":1493,"h":2464,"s":[640,1200,1493]},"14":{"f":"14-velocity","w":2400,"h":1504,"s":[640,1200,1800,2400]},"16":{"f":"16-canopy","w":1568,"h":2361,"s":[640,1200,1568]},"17":{"f":"17-devotion","w":2400,"h":1314,"s":[640,1200,1800,2400]},"18":{"f":"18-soft-focus-green","w":1473,"h":2520,"s":[640,1200,1473]},"19":{"f":"19-last-bloom","w":1419,"h":2576,"s":[640,1200,1419]},"20":{"f":"20-veil","w":1600,"h":909,"s":[640,1200,1600]},"22":{"f":"22-slow-water","w":2400,"h":421,"s":[640,1200,1800,2400]},"23":{"f":"23-ember","w":1493,"h":2464,"s":[640,1200,1493]},"24":{"f":"24-when-pigs-fly","w":601,"h":2576,"s":[601]},"25":{"f":"25-up-and-away","w":1308,"h":2144,"s":[640,1200,1308]},"26":{"f":"26-red-sky-woods","w":981,"h":1477,"s":[640,981]},"27":{"f":"27-dahlia","w":2400,"h":992,"s":[640,1200,1800,2400]}};
+const IM={"1":{"f":"01-spectrum-dust","w":2400,"h":1052,"s":[640,1200,1800,2400]},"3":{"f":"03-red-ground","w":1568,"h":2361,"s":[640,1200,1568]},"4":{"f":"04-burrard-inlet-blue-hour","w":2400,"h":507,"s":[640,1200,1800,2400]},"5":{"f":"05-dragonfly","w":2400,"h":1530,"s":[640,1200,1800,2400]},"6":{"f":"06-watchful","w":2333,"h":1568,"s":[640,1200,1800,2333]},"7":{"f":"07-where-the-sea-breaks","w":2400,"h":325,"s":[640,1200,1800,2400]},"8":{"f":"08-celebration-of-light","w":2400,"h":1260,"s":[640,1200,1800,2400]},"9":{"f":"09-watchers","w":2400,"h":1342,"s":[640,1200,1800,2400]},"10":{"f":"10-fire-in-the-stream","w":1728,"h":2156,"s":[640,1200,1728]},"11":{"f":"11-lions-gate","w":2324,"h":1570,"s":[640,1200,1800,2324]},"12":{"f":"12-through-the-branches","w":1295,"h":2576,"s":[640,1200,1295]},"13":{"f":"13-crimson","w":1493,"h":2464,"s":[640,1200,1493]},"14":{"f":"14-velocity","w":2400,"h":1504,"s":[640,1200,1800,2400]},"16":{"f":"16-canopy","w":1568,"h":2361,"s":[640,1200,1568]},"17":{"f":"17-devotion","w":2400,"h":1314,"s":[640,1200,1800,2400]},"18":{"f":"18-soft-focus-green","w":1473,"h":2520,"s":[640,1200,1473]},"19":{"f":"19-last-bloom","w":1419,"h":2576,"s":[640,1200,1419]},"20":{"f":"20-veil","w":1600,"h":909,"s":[640,1200,1600]},"22":{"f":"22-slow-water","w":2400,"h":421,"s":[640,1200,1800,2400]},"23":{"f":"23-ember","w":1493,"h":2464,"s":[640,1200,1493]},"24":{"f":"24-when-pigs-fly","w":601,"h":2576,"s":[601]},"26":{"f":"26-red-sky-woods","w":981,"h":1477,"s":[640,981]},"27":{"f":"27-dahlia","w":2400,"h":992,"s":[640,1200,1800,2400]}};
+const T=["Spectrum dust","Dusk bloom","Red ground","Burrard Inlet at blue hour","Dragonfly in the petunias","Watchful","Where the sea breaks","Celebration of Light","Watchers","Fire in the stream","Lions Gate","Through the branches","Crimson","Velocity","Dusk, one lit window","Canopy","Devotion","Soft focus, green","Last bloom","Veil","Ultraviolet","Slow water","Ember","When Pigs Fly","","Red Sky Woods","Dahlia"];
+const ROWS=[[[1,"a",.12]],[[3,"h",.2]],[[4,"c",.1]],[[14,"b",.14]],[[26,"h",.12]],[[5,"a",.16]],[[16,"",.08],[18,"",.2]],[[6,"a",.08]],[[17,"b",.12]],[[7,"c",.12]],[[8,"g",.18]],[[19,"",.08],[23,"",.2]],[[27,"c",.1]],[[20,"a",.14]],[[10,"",.08],[12,"",.2]],[[22,"c",.1]],[[9,"b",.14]],[[24,"n",.12]],[[11,"b",.1]],[[13,"h",.16]]];
+const SZ={a:"64vw",b:"54vw",c:"90vw",g:"78vw",h:"38vw",n:"26vw","":"42vw"},SZM={a:"90vw",b:"90vw",c:"90vw",g:"90vw",h:"70vw",n:"58vw","":"80vw"};
+const url=(i,w)=>"images/"+IM[i].f+"-"+w+".webp";
+const full=i=>url(i,IM[i].s[IM[i].s.length-1]);
+function pic(i,c){const m=IM[i],s=m.s;return '<img src="'+url(i,s[Math.min(1,s.length-1)])+'" srcset="'+s.map(w=>url(i,w)+" "+w+"w").join(",")+'" sizes="(max-width:700px) '+SZM[c]+","+SZ[c]+'" width="'+m.w+'" height="'+m.h+'" alt="'+T[i-1]+'" loading="lazy" decoding="async">'}
+const Z={16:"Available in 27 × 36 in and 52 × 78 in"};
+const g=document.getElementById("g");
+ROWS.forEach(r=>{const d=document.createElement("div");d.className=r.length>1?"pair":"row";
+r.forEach(([i,c,s])=>{const f=document.createElement("figure");f.className="f "+c;
+f.dataset.s=s;f.dataset.k=i-1;f.innerHTML='<div class="plx"><button class="open" data-i="'+(i-1)+'" aria-label="View '+T[i-1]+' full size">'+pic(i,c)+'</button><figcaption>'+T[i-1]+(Z[i]?'<span class="sz">'+Z[i]+'</span>':'')+'</figcaption></div>';
+d.appendChild(f)});g.appendChild(d)});
+const hero=document.getElementById("heroimg");
+const figs=[...document.querySelectorAll(".f")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+figs.forEach(f=>io.observe(f));
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let tick=false;
+const bl=[...document.querySelectorAll(".bgl")];let ci=0,ai=-1;
+function setBg(i){if(i===ai)return;ai=i;if(i<0){bl.forEach(b=>b.classList.remove("on"));return}const n=bl[1-ci];n.src="images/"+IM[i+1].f+"-bg.webp";n.classList.add("on");bl[ci].classList.remove("on");ci=1-ci}
+function update(){tick=false;const vh=innerHeight,y=scrollY;let best=-1,bd=1e9,bo=0;
+if(!still&&y<vh*1.2)hero.style.transform="translate3d(0,"+(y*.3)+"px,0)";
+figs.forEach(f=>{const r=f.getBoundingClientRect();const o=r.top+r.height/2-vh/2;if(Math.abs(o)<bd){bd=Math.abs(o);best=+f.dataset.k;bo=o}if(r.bottom<-400||r.top>vh+400||still)return;
+f.firstChild.style.transform="translate3d(0,"+(-(r.top+r.height/2-vh/2)*f.dataset.s)+"px,0)"});
+const on=y>vh*.7&&bd<vh*.55;setBg(on?best:-1);if(on&&!still){const sh=Math.max(-vh*.1,Math.min(vh*.1,bo*.12));bl.forEach(b=>b.style.transform="translate3d(0,"+sh+"px,0) scale(1.05)")}}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});addEventListener("resize",update);update();
+const lb=document.getElementById("lb"),li=lb.querySelector("img");let last=null;
+g.addEventListener("click",e=>{const b=e.target.closest(".open");if(!b)return;last=b;li.src=full(+b.dataset.i+1);li.alt=T[b.dataset.i];lb.classList.add("on")});
+function close(){lb.classList.remove("on");if(last)last.focus()}
+lb.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});
+</script>
+<script>
+(function(){var w=document.getElementById("vcw"),n=document.getElementById("vc");
+var B="https://countapi.mileshilliard.com/api/v1/",K="visualsverbatim-portfolio-visits",seen=false;
+try{seen=sessionStorage.getItem("vvc")==="1"}catch(e){}
+fetch(B+(seen?"get/":"hit/")+K).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var v=parseInt(d.value,10);if(isNaN(v))throw 0;n.textContent=v.toLocaleString();w.classList.add("on");try{sessionStorage.setItem("vvc","1")}catch(e){}}).catch(function(){})})();
+</script>
+</body>
+</html>
+40,1200,1800,2400]},"10":{"f":"10-fire-in-the-stream","w":1728,"h":2156,"s":[640,1200,1728]},"11":{"f":"11-lions-gate","w":2324,"h":1570,"s":[640,1200,1800,2324]},"12":{"f":"12-through-the-branches","w":1295,"h":2576,"s":[640,1200,1295]},"13":{"f":"13-crimson","w":1493,"h":2464,"s":[640,1200,1493]},"14":{"f":"14-velocity","w":2400,"h":1504,"s":[640,1200,1800,2400]},"16":{"f":"16-canopy","w":1568,"h":2361,"s":[640,1200,1568]},"17":{"f":"17-devotion","w":2400,"h":1314,"s":[640,1200,1800,2400]},"18":{"f":"18-soft-focus-green","w":1473,"h":2520,"s":[640,1200,1473]},"19":{"f":"19-last-bloom","w":1419,"h":2576,"s":[640,1200,1419]},"20":{"f":"20-veil","w":1600,"h":909,"s":[640,1200,1600]},"22":{"f":"22-slow-water","w":2400,"h":421,"s":[640,1200,1800,2400]},"23":{"f":"23-ember","w":1493,"h":2464,"s":[640,1200,1493]},"24":{"f":"24-when-pigs-fly","w":601,"h":2576,"s":[601]},"25":{"f":"25-up-and-away","w":1308,"h":2144,"s":[640,1200,1308]},"26":{"f":"26-red-sky-woods","w":981,"h":1477,"s":[640,981]},"27":{"f":"27-dahlia","w":2400,"h":992,"s":[640,1200,1800,2400]}};
 const T=["Spectrum dust","Dusk bloom","Red ground","Burrard Inlet at blue hour","Dragonfly in the petunias","Watchful","Where the sea breaks","Celebration of Light","Watchers","Fire in the stream","Lions Gate","Through the branches","Crimson","Velocity","Dusk, one lit window","Canopy","Devotion","Soft focus, green","Last bloom","Veil","Ultraviolet","Slow water","Ember","When Pigs Fly","Up and Away","Red Sky Woods","Dahlia"];
 const ROWS=[[[1,"a",.12]],[[3,"h",.2]],[[4,"c",.1]],[[14,"b",.14]],[[25,"",.08],[26,"",.2]],[[5,"a",.16]],[[16,"",.08],[18,"",.2]],[[6,"a",.08]],[[17,"b",.12]],[[7,"c",.12]],[[8,"g",.18]],[[19,"",.08],[23,"",.2]],[[27,"c",.1]],[[20,"a",.14]],[[10,"",.08],[12,"",.2]],[[22,"c",.1]],[[9,"b",.14]],[[24,"n",.12]],[[11,"b",.1]],[[13,"h",.16]]];
 const SZ={a:"64vw",b:"54vw",c:"90vw",g:"78vw",h:"38vw",n:"26vw","":"42vw"},SZM={a:"90vw",b:"90vw",c:"90vw",g:"90vw",h:"70vw",n:"58vw","":"80vw"};
