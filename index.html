@@ -252,7 +252,16 @@ function mark(){var c=cur();ds.forEach(function(d,i){d.classList.toggle("on",i==
 ds.forEach(function(d,i){d.addEventListener("click",function(){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})})});
 tr.addEventListener("scroll",mark,{passive:true});addEventListener("resize",mark);
 tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=Math.max(0,Math.min(ds.length-1,cur()+(e.key==="ArrowRight"?1:-1)));tr.scrollTo({left:n*tr.clientWidth,behavior:"smooth"})}});
-mark()})();
+mark();
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=0,vis=true,busy=false;
+function touch(){hold=Date.now()+10000}
+["pointerdown","wheel","keydown","touchstart"].forEach(function(ev){tr.addEventListener(ev,touch,{passive:true})});
+ds.forEach(function(d){d.addEventListener("click",touch)});
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.25}).observe(tr);
+tr.style.transition="opacity .6s ease";
+function next(){if(busy)return;busy=true;var n=(cur()+1)%ds.length;tr.style.opacity=0;
+setTimeout(function(){tr.scrollTo({left:n*tr.clientWidth,behavior:"instant"});mark();tr.style.opacity=1;setTimeout(function(){busy=false},650)},620)}
+if(!still)setInterval(function(){if(document.hidden||!vis||Date.now()<hold)return;next()},6000)})();
 </script>
 </body>
 </html>
