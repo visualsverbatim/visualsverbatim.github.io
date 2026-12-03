@@ -22,6 +22,16 @@ body{margin:0;color:var(--fg);font:300 1rem/1.7 "Manrope",system-ui,sans-serif;o
 .brand{--bt:clamp(13px,1.5vw,21px);--bs:clamp(8px,.68vw,10px);--br:clamp(44px,5.4vw,76px);--bi:clamp(112px,14vw,210px);--bp:clamp(14px,2vw,24px);--bg2:clamp(14px,2.4vw,30px);
 position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:var(--bg2);padding:calc(var(--bp) + env(safe-area-inset-top,0px)) 1rem var(--bp);background:#333333 linear-gradient(#333333,#333333);color:#fff;transition:padding .35s ease,box-shadow .35s ease}
 .brand.sm{--bt:15px;--bs:8px;--br:46px;--bi:130px;--bp:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.brand .lg{display:flex;align-items:center;justify-content:center;gap:var(--bg2)}
+.brand .rt{display:none;flex-direction:column;align-items:flex-end;gap:8px;text-align:right;font-family:"Montserrat",system-ui,sans-serif}
+.brand .rt span{font-weight:300;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#c8c8c8;line-height:1.35;max-width:15em}
+.brand .rt a{font-weight:400;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;border:1px solid #8a8a8a;padding:7px 14px;white-space:nowrap}
+.brand .rt a:hover,.brand .rt a:focus-visible{background:#fff;color:#333;border-color:#fff}
+.brand.sm{justify-content:space-between;padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
+.brand.sm .rt{display:flex}
+.brand.sm .lg{justify-content:flex-start}
+.brand.sm .w small{display:none}
+html{scroll-behavior:smooth}
 .brand .w{display:flex;flex-direction:column;align-items:flex-end;gap:.2em;font-family:"Montserrat",system-ui,sans-serif;text-transform:uppercase;line-height:1.1;margin:0 -.2em 0 0}
 .brand .w b,.brand .w span{font-size:var(--bt);letter-spacing:.2em;transition:font-size .35s ease}
 .brand .w b{font-weight:800}.brand .w span{font-weight:300}
@@ -33,7 +43,8 @@ position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:cent
 @media (max-width:700px){
 .brand{--bt:4.68vw;--bs:2.28vw;--br:15.7vw;--bi:35vw;--bp:5.1vw;--bg2:2.9vw;padding-left:3vw;padding-right:3vw}
 .brand .w small{letter-spacing:.16em}
-.brand.sm{--bt:15px;--bs:9.2px;--br:50.6px;--bi:128.8px;--bp:16px;--bg2:16px}
+.brand.sm{--bt:11px;--bs:9.2px;--br:34px;--bi:84px;--bp:12px;--bg2:10px}
+.brand .rt span{font-size:7.5px}.brand .rt a{font-size:9px;padding:6px 11px}
 .brand.sm .w small{letter-spacing:.3em}
 }
 @media (prefers-reduced-motion:reduce){.brand,.brand *{transition:none!important}}
@@ -138,9 +149,12 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 <body>
 <div id="bg" aria-hidden="true"><img class="bgl" alt=""><img class="bgl" alt=""></div>
 <div class="brand">
+<div class="lg">
 <p class="w"><b>Visuals</b><span>Verbatim</span><small>Fine Art Photography</small></p>
 <div class="rule" aria-hidden="true"></div>
 <img src="images/signature-blue.png" width="1400" height="490" alt="Signature">
+</div>
+<div class="rt"><span>Custom Fine Art Photography</span><a href="#contact">Contact</a></div>
 </div>
 <div class="brand-sp" aria-hidden="true"></div>
 <script>
@@ -159,7 +173,7 @@ addEventListener("scroll",chk,{passive:true});chk()})();
 <main id="g"></main>
 <footer class="foot"><p class="note">Thank you for your consideration and time in viewing these photos. Please keep in mind that the future goal is to have photos from 10 different hot spots around British Columbia for the first phase of the series. These photos are an example of the style, composition, colour and vibrance to expect from future photos.</p>
 <img class="sig" src="images/signature.png" width="600" height="217" alt="Signature" loading="lazy">
-<section class="end">
+<section class="end" id="contact">
 <h2>Prints and placements</h2>
 <p>Every image is available as a signed print, and the work is ready to hang in hotels, restaurants and interiors. Get in touch to arrange a consult.</p>
 <a class="mail" href="mailto:visualsverbatim@gmail.com">visualsverbatim@gmail.com</a>
