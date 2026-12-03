@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="images/00-hero-moss-rock-1200.webp" imagesrcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400;1,500;1,600&family=Manrope:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400;1,500;1,600&family=Manrope:wght@300;400&family=Montserrat:wght@300;400;800&display=swap">
 <style>
 :root{--bg:#e8e7eb;--fg:#17181d;--muted:#5d5f6b;--sh:rgba(25,25,45,.55);--ov:rgba(10,10,18,.88);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -17,6 +17,13 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;color:var(--fg);font:300 1rem/1.7 "Manrope",system-ui,sans-serif;overflow-x:clip}
+.brand{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.4vw,30px);padding:clamp(14px,2vw,24px) 1.25rem;background:#000;color:#fff}
+.brand .w{display:flex;flex-direction:column;align-items:flex-end;gap:.2em;font-family:"Montserrat",system-ui,sans-serif;text-transform:uppercase;line-height:1.1;margin:0 -.2em 0 0}
+.brand .w b{font-weight:800;font-size:clamp(13px,1.5vw,21px);letter-spacing:.2em}
+.brand .w span{font-weight:300;font-size:clamp(13px,1.5vw,21px);letter-spacing:.2em}
+.brand .w small{margin-top:.45em;font-weight:400;font-size:clamp(8px,.68vw,10px);letter-spacing:.3em;color:#b8b8b8}
+.brand .rule{width:1px;height:clamp(44px,5.4vw,76px);background:#4d4d4d}
+.brand img{display:block;width:clamp(112px,14vw,210px);height:auto;transform:translateY(-8%)}
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#0b0c12}
 .hero img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 38%;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,16,.35) 0%,rgba(8,8,16,0) 35%,rgba(8,8,16,.78) 100%)}
@@ -117,6 +124,11 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 </head>
 <body>
 <div id="bg" aria-hidden="true"><img class="bgl" alt=""><img class="bgl" alt=""></div>
+<div class="brand">
+<p class="w"><b>Visuals</b><span>Verbatim</span><small>Fine Art Photography</small></p>
+<div class="rule" aria-hidden="true"></div>
+<img src="images/signature-blue.png" width="1400" height="490" alt="Signature">
+</div>
 <header class="hero">
 <img id="heroimg" src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" width="1353" height="1722" alt="A moss-covered rock in a flowing forest stream" fetchpriority="high" decoding="async">
 <div class="t"><small>Fine art photography</small>
