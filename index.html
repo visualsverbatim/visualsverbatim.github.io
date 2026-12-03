@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="images/00-hero-moss-rock-1200.webp" imagesrcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400;1,500;1,600&family=Manrope:wght@300;400&family=Montserrat:wght@300;400;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400;1,500;1,600&family=Manrope:wght@300;400&family=Montserrat:wght@300;400;800&family=Herr+Von+Muellerhoff&display=swap">
 <style>
 :root{--bg:#e8e7eb;--fg:#17181d;--muted:#5d5f6b;--sh:rgba(25,25,45,.55);--ov:rgba(10,10,18,.88);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -42,9 +42,9 @@ position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:cent
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,16,.35) 0%,rgba(8,8,16,0) 35%,rgba(8,8,16,.78) 100%)}
 .hero .t{position:absolute;z-index:2;left:clamp(1.25rem,6vw,6rem);right:1.25rem;bottom:clamp(4rem,17vh,10rem)}
 .hero small{display:block;font-size:.95rem;letter-spacing:.08em;opacity:.85;margin-bottom:1rem}
-.hero h1{margin:0;font:600 calc(clamp(3.3rem,11vw,10rem) + 2pt)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.015em;color:#00b5e3;text-shadow:0 2px 4px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4)}
+.hero h1{margin:0;font:400 calc((clamp(3.3rem,11vw,10rem) + 2pt)*1.6)/.95 "Herr Von Muellerhoff","Cormorant Garamond",cursive;letter-spacing:0;color:#f1efe9;text-shadow:0 2px 4px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4)}
 .hero h1 span{display:block;overflow:hidden;padding:0 .1em .3em .05em;margin-bottom:-.22em}
-.hero h1 span i{display:block;font-style:italic;animation:up 1.3s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span i{display:block;white-space:nowrap;font-style:normal;animation:up 1.3s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 span:nth-child(2) i{animation-delay:.18s}.hero h1 span:nth-child(3) i{animation-delay:.36s}
 @keyframes up{from{transform:translateY(105%)}to{transform:none}}
 .intro{max-width:30ch;margin:clamp(5rem,16vh,10rem) auto clamp(5rem,18vh,11rem);padding:0 1.5rem;font:300 clamp(1.7rem,3.6vw,2.8rem)/1.25 "Cormorant Garamond",Georgia,serif;text-align:center}
@@ -97,14 +97,14 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .pair .f:nth-child(2){margin-top:12vh}
 .open img{max-height:78vh}
 .pair .open img{max-height:70vh}
-.hero h1{font-size:calc(clamp(3.3rem,9vw,7rem) + 2pt)}
+.hero h1{font-size:calc((clamp(3.3rem,9vw,7rem) + 2pt)*1.6)}
 }
 /* Tablets held sideways: short screens, so keep photos shorter */
 @media (min-width:701px) and (max-width:1400px) and (orientation:landscape) and (max-height:900px){
 .open img{max-height:80vh}
 .pair .open img{max-height:74vh}
 .hero{min-height:480px}
-.hero h1{font-size:calc(clamp(3rem,8vw,6.5rem) + 2pt)}
+.hero h1{font-size:calc((clamp(3rem,8vw,6.5rem) + 2pt)*1.6)}
 .a{width:60%}.b{width:52%}.g{width:70%}.h{width:36%}.n{width:28%}
 }
 /* Large laptops and desktops */
@@ -115,7 +115,7 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 /* Very large monitors */
 @media (min-width:1700px){
 #g{max-width:1700px}
-.hero h1{font-size:calc(9rem + 2pt)}
+.hero h1{font-size:calc((9rem + 2pt)*1.6)}
 .intro{font-size:3rem}
 }
 /* Phones in portrait keep the stacked layout, photos never taller than the screen */
@@ -204,6 +204,13 @@ lb.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key==="Es
 var B="https://countapi.mileshilliard.com/api/v1/",K="visualsverbatim-portfolio-visits",seen=false;
 try{seen=sessionStorage.getItem("vvc")==="1"}catch(e){}
 fetch(B+(seen?"get/":"hit/")+K).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var v=parseInt(d.value,10);if(isNaN(v))throw 0;n.textContent=v.toLocaleString();w.classList.add("on");try{sessionStorage.setItem("vvc","1")}catch(e){}}).catch(function(){})})();
+</script>
+<script>
+(function(){var h=document.querySelector(".hero h1"),t=document.querySelector(".hero .t");if(!h||!t)return;
+function fit(){h.style.fontSize="";var a=t.clientWidth,w=0,r=document.createRange();
+h.querySelectorAll("i").forEach(function(e){r.selectNodeContents(e);w=Math.max(w,r.getBoundingClientRect().width)});
+if(w>a){h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*a/w*.98)+"px"}}
+addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()})();
 </script>
 </body>
 </html>
