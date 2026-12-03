@@ -40,10 +40,10 @@ position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:cent
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#0b0c12}
 .hero img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 38%;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,16,.35) 0%,rgba(8,8,16,0) 35%,rgba(8,8,16,.78) 100%)}
-.hero .t{position:absolute;z-index:2;left:clamp(1.25rem,6vw,6rem);right:1.25rem;bottom:clamp(2.5rem,10vh,6rem)}
+.hero .t{position:absolute;z-index:2;left:clamp(1.25rem,6vw,6rem);right:1.25rem;bottom:clamp(4rem,17vh,10rem)}
 .hero small{display:block;font-size:.95rem;letter-spacing:.08em;opacity:.85;margin-bottom:1rem}
-.hero h1{margin:0;font:600 clamp(3.3rem,11vw,10rem)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.015em;text-shadow:0 2px 40px rgba(0,0,0,.35)}
-.hero h1 span{display:block;overflow:hidden;padding:0 .1em .18em 0;margin-bottom:-.1em}
+.hero h1{margin:0;font:600 calc(clamp(3.3rem,11vw,10rem) + 2pt)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.015em;color:#00b5e3;text-shadow:0 2px 4px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4)}
+.hero h1 span{display:block;overflow:hidden;padding:0 .1em .3em .05em;margin-bottom:-.22em}
 .hero h1 span i{display:block;font-style:italic;animation:up 1.3s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 span:nth-child(2) i{animation-delay:.18s}.hero h1 span:nth-child(3) i{animation-delay:.36s}
 @keyframes up{from{transform:translateY(105%)}to{transform:none}}
@@ -97,14 +97,14 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .pair .f:nth-child(2){margin-top:12vh}
 .open img{max-height:78vh}
 .pair .open img{max-height:70vh}
-.hero h1{font-size:clamp(3.3rem,9vw,7rem)}
+.hero h1{font-size:calc(clamp(3.3rem,9vw,7rem) + 2pt)}
 }
 /* Tablets held sideways: short screens, so keep photos shorter */
 @media (min-width:701px) and (max-width:1400px) and (orientation:landscape) and (max-height:900px){
 .open img{max-height:80vh}
 .pair .open img{max-height:74vh}
 .hero{min-height:480px}
-.hero h1{font-size:clamp(3rem,8vw,6.5rem)}
+.hero h1{font-size:calc(clamp(3rem,8vw,6.5rem) + 2pt)}
 .a{width:60%}.b{width:52%}.g{width:70%}.h{width:36%}.n{width:28%}
 }
 /* Large laptops and desktops */
@@ -115,7 +115,7 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 /* Very large monitors */
 @media (min-width:1700px){
 #g{max-width:1700px}
-.hero h1{font-size:9rem}
+.hero h1{font-size:calc(9rem + 2pt)}
 .intro{font-size:3rem}
 }
 /* Phones in portrait keep the stacked layout, photos never taller than the screen */
@@ -152,7 +152,7 @@ addEventListener("scroll",chk,{passive:true});chk()})();
 </script>
 <header class="hero">
 <img id="heroimg" src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" width="1353" height="1722" alt="A moss-covered rock in a flowing forest stream" fetchpriority="high" decoding="async">
-<div class="t"><small>Fine art photography</small>
+<div class="t">
 <h1><span><i>Light, colour,</i></span><span><i>and the details</i></span><span><i>in between.</i></span></h1></div>
 </header>
 <p class="intro">Photographs of waterfront nights, small wild things, and the textures most people walk past.</p>
