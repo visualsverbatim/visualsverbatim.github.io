@@ -18,13 +18,22 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;color:var(--fg);font:300 1rem/1.7 "Manrope",system-ui,sans-serif;overflow-x:clip}
-.brand{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.4vw,30px);padding:clamp(14px,2vw,24px) 1.25rem;background:#333333;color:#fff}
+.brand{--bt:clamp(13px,1.5vw,21px);--bs:clamp(8px,.68vw,10px);--br:clamp(44px,5.4vw,76px);--bi:clamp(112px,14vw,210px);--bp:clamp(14px,2vw,24px);--bg2:clamp(14px,2.4vw,30px);
+position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:var(--bg2);padding:calc(var(--bp) + env(safe-area-inset-top,0px)) 1rem var(--bp);background:#333333;color:#fff;transition:padding .35s ease,box-shadow .35s ease}
+.brand.sm{--bt:15px;--bs:8px;--br:46px;--bi:130px;--bp:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .brand .w{display:flex;flex-direction:column;align-items:flex-end;gap:.2em;font-family:"Montserrat",system-ui,sans-serif;text-transform:uppercase;line-height:1.1;margin:0 -.2em 0 0}
-.brand .w b{font-weight:800;font-size:clamp(13px,1.5vw,21px);letter-spacing:.2em}
-.brand .w span{font-weight:300;font-size:clamp(13px,1.5vw,21px);letter-spacing:.2em}
-.brand .w small{margin-top:.45em;font-weight:400;font-size:clamp(8px,.68vw,10px);letter-spacing:.3em;color:#c8c8c8}
-.brand .rule{width:1px;height:clamp(44px,5.4vw,76px);background:#666666}
-.brand img{display:block;width:clamp(112px,14vw,210px);height:auto;transform:translateY(-8%)}
+.brand .w b,.brand .w span{font-size:var(--bt);letter-spacing:.2em;transition:font-size .35s ease}
+.brand .w b{font-weight:800}.brand .w span{font-weight:300}
+.brand .w small{margin-top:.45em;font-weight:400;font-size:var(--bs);letter-spacing:.3em;color:#c8c8c8;white-space:nowrap;transition:font-size .35s ease}
+.brand .rule{width:1px;height:var(--br);background:#666666;transition:height .35s ease}
+.brand img{display:block;width:var(--bi);height:auto;transform:translateY(-8%);transition:width .35s ease}
+@media (max-width:700px){
+.brand{--bt:19.5px;--bs:9.5px;--br:66px;--bi:150px;--bp:21px;--bg2:12px}
+.brand .w small{letter-spacing:.16em}
+.brand.sm{--bt:13px;--bs:8px;--br:44px;--bi:112px;--bp:14px;--bg2:14px}
+.brand.sm .w small{letter-spacing:.3em}
+}
+@media (prefers-reduced-motion:reduce){.brand,.brand *{transition:none!important}}
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#0b0c12}
 .hero img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 38%;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,16,.35) 0%,rgba(8,8,16,0) 35%,rgba(8,8,16,.78) 100%)}
@@ -130,6 +139,14 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 <div class="rule" aria-hidden="true"></div>
 <img src="images/signature-blue.png" width="1400" height="490" alt="Signature">
 </div>
+<div class="brand-sp" aria-hidden="true"></div>
+<script>
+(function(){var b=document.querySelector(".brand"),s=document.querySelector(".brand-sp"),sm=false;
+function fit(){if(!sm)s.style.height=b.offsetHeight+"px"}
+function chk(){var y=scrollY;if(!sm&&y>80){sm=true;b.classList.add("sm")}else if(sm&&y<20){sm=false;b.classList.remove("sm");setTimeout(fit,400)}}
+fit();addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);
+addEventListener("scroll",chk,{passive:true});chk()})();
+</script>
 <header class="hero">
 <img id="heroimg" src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" width="1353" height="1722" alt="A moss-covered rock in a flowing forest stream" fetchpriority="high" decoding="async">
 <div class="t"><small>Fine art photography</small>
