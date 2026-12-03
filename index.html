@@ -23,10 +23,10 @@ body{margin:0;color:var(--fg);font:300 1rem/1.7 "Manrope",system-ui,sans-serif;o
 position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:var(--bg2);padding:calc(var(--bp) + env(safe-area-inset-top,0px)) 1rem var(--bp);background:#333333 linear-gradient(#333333,#333333);color:#fff;transition:padding .35s ease,box-shadow .35s ease}
 .brand.sm{--bt:15px;--bs:8px;--br:46px;--bi:130px;--bp:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .brand .lg{display:flex;align-items:center;justify-content:center;gap:var(--bg2)}
-.brand .rt{display:none;align-items:center;font-family:"Montserrat",system-ui,sans-serif}
+.brand .rt{display:none;flex-direction:column;align-items:flex-end;gap:5px;font-family:"Montserrat",system-ui,sans-serif}
 .brand .left{display:flex;flex-direction:column;gap:7px}
 .brand .tag{display:none;margin:0;font:300 10.5px/1 "Montserrat",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d6d6d6;white-space:nowrap;text-align:right}
-.brand.sm .tag{display:block;grid-column:1/-1}
+.brand.sm .tag{display:block}
 .brand .rt a{font-weight:400;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;border:1px solid #8a8a8a;padding:7px 14px;white-space:nowrap}
 .brand .rt a:hover,.brand .rt a:focus-visible{background:#fff;color:#333;border-color:#fff}
 .brand.sm{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:8px;padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
@@ -46,7 +46,7 @@ html{scroll-behavior:smooth}
 .brand{--bt:4.68vw;--bs:2.28vw;--br:15.7vw;--bi:35vw;--bp:5.1vw;--bg2:2.9vw;padding-left:3vw;padding-right:3vw}
 .brand .w small{letter-spacing:.16em}
 .brand.sm{--bt:3.16vw;--bs:9.2px;--br:9.76vw;--bi:24.2vw;--bp:11px;--bg2:2.9vw}
-.brand .tag{font-size:2.6vw}.brand .rt a{font-size:2.3vw;padding:1.6vw 2.8vw}
+.brand .tag{font-size:1.9vw;letter-spacing:.12em;white-space:normal;max-width:36vw;line-height:1.3}.brand .rt a{font-size:2.3vw;padding:1.6vw 2.8vw}
 .brand.sm .w small{letter-spacing:.3em}
 }
 @media (prefers-reduced-motion:reduce){.brand,.brand *{transition:none!important}}
@@ -168,8 +168,7 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 <img src="images/signature-blue.png" width="1400" height="490" alt="Signature">
 </div>
 </div>
-<div class="rt"><a href="#contact">Contact</a></div>
-<p class="tag">Custom Fine Art Photography Available</p>
+<div class="rt"><p class="tag">Custom Fine Art Photography Available</p><a href="#contact">Contact</a></div>
 </div>
 <div class="brand-sp" aria-hidden="true"></div>
 <script>
