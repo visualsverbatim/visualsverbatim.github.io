@@ -9,7 +9,6 @@
 <meta name="description" content="Fine art photography prints for hotels, restaurants and interiors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="images/00-hero-moss-rock-1200.webp" imagesrcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400;1,500;1,600&family=Manrope:wght@300;400&family=Montserrat:wght@300;400;800&family=Herr+Von+Muellerhoff&display=swap">
 <style>
 :root{--bg:#1f2128;--fg:#f2f1f5;--muted:#9c9fac;--sh:rgba(0,0,0,.8);--ov:rgba(10,10,18,.88);color-scheme:dark;
@@ -180,6 +179,11 @@ addEventListener("scroll",chk,{passive:true});chk()})();
 </script>
 <header class="hero">
 <div class="slides" id="heroimg" tabindex="0" aria-label="Featured photographs, swipe to change"><div class="sl"><img src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" alt="A moss-covered rock in a flowing forest stream" style="object-position:50% 38%" fetchpriority="high" decoding="async"></div><div class="sl"><img src="images/10-fire-in-the-stream-1200.webp" srcset="images/10-fire-in-the-stream-640.webp 640w,images/10-fire-in-the-stream-1200.webp 1200w,images/10-fire-in-the-stream-1728.webp 1728w" sizes="100vw" alt="Fire in the stream: sunset colours in flowing water" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/13-crimson-1200.webp" srcset="images/13-crimson-640.webp 640w,images/13-crimson-1200.webp 1200w,images/13-crimson-1493.webp 1493w" sizes="100vw" alt="Crimson rose on a teal ground" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/16-canopy-1200.webp" srcset="images/16-canopy-640.webp 640w,images/16-canopy-1200.webp 1200w,images/16-canopy-1568.webp 1568w" sizes="100vw" alt="Looking up through bare trees into a teal sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/26-red-sky-woods-981.webp" srcset="images/26-red-sky-woods-640.webp 640w,images/26-red-sky-woods-981.webp 981w" sizes="100vw" alt="Bare trees under a red sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div></div>
+<script>
+(function(){var t=document.getElementById("heroimg");if(!t)return;var k=t.children,n=Math.floor(Math.random()*k.length),c=k[n];
+if(n>0){t.insertBefore(c,t.firstChild)}
+var im=c.querySelector("img");if(im){im.loading="eager";im.setAttribute("fetchpriority","high")}})();
+</script>
 <div class="dots" role="tablist" aria-label="Choose photo"><button type="button" role="tab" aria-label="Photo 1"></button><button type="button" role="tab" aria-label="Photo 2"></button><button type="button" role="tab" aria-label="Photo 3"></button><button type="button" role="tab" aria-label="Photo 4"></button><button type="button" role="tab" aria-label="Photo 5"></button></div>
 <div class="t">
 <h1><span><i>Light, colour,</i></span><span><i>and the details</i></span><span><i>in between.</i></span></h1></div>
