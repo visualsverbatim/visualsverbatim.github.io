@@ -99,7 +99,8 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .pair{display:block;padding:0}.pair .f{width:80%;margin:0 auto clamp(100px,18vh,200px)}.pair .f:nth-child(2){margin-top:0}
 .pair .f:nth-child(even),.pair .f:nth-child(odd){margin-left:auto;margin-right:auto}
 }
-.foot{background:var(--bg);color:#f2f1f5;padding-top:clamp(4rem,12vh,8rem)}
+.foot{position:relative;background:var(--bg);color:#f2f1f5;padding-top:clamp(4rem,12vh,8rem)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-140px;height:140px;background:linear-gradient(180deg,rgba(31,33,40,0),var(--bg));pointer-events:none}
 .foot .note{padding-bottom:2rem}
 .sig{display:block;width:clamp(130px,18vw,210px);height:auto;margin:0 auto 2rem}
 .foot .end{padding-top:0}
