@@ -90,7 +90,7 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .bgl{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(18px) saturate(1.15);opacity:0;transition:opacity 1.4s ease;will-change:transform}
 .bgl.on{opacity:.45}
-.note{max-width:40ch;margin:0 auto;padding:4vh 1.5rem clamp(4rem,12vh,7rem);text-align:center;font:italic 400 clamp(1.417rem,2.2vw,1.717rem)/1.6 "Cormorant Garamond",Georgia,serif}
+.note{max-width:40ch;margin:0 auto;padding:4vh 1.5rem clamp(4rem,12vh,7rem);text-align:center;font:italic 400 clamp(1.333rem,2.2vw,1.633rem)/1.6 "Cormorant Garamond",Georgia,serif}
 #lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:var(--ov);padding:4vmin;cursor:zoom-out}
 #lb.on{display:flex}
 #lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 30px 100px rgba(0,0,0,.7)}
@@ -99,11 +99,9 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .pair{display:block;padding:0}.pair .f{width:80%;margin:0 auto clamp(100px,18vh,200px)}.pair .f:nth-child(2){margin-top:0}
 .pair .f:nth-child(even),.pair .f:nth-child(odd){margin-left:auto;margin-right:auto}
 }
-.foot{position:relative;background:var(--bg);color:#f2f1f5;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:76px 0 210px}
-.foot::before{content:"";position:absolute;left:0;right:0;top:-140px;height:140px;background:linear-gradient(180deg,rgba(31,33,40,0),var(--bg));pointer-events:none}
+.foot{background:#14151b;color:#f2f1f5;padding-top:clamp(4rem,12vh,8rem)}
 .foot .note{padding-bottom:2rem}
-.sig{display:block;width:clamp(130px,18vw,210px);height:auto;margin:0 auto 2rem}
-.foot .end{padding:0;width:100%;box-sizing:border-box}
+.sig{display:block;width:clamp(130px,18vw,210px);height:auto;margin:0 auto clamp(2.5rem,7vh,4.5rem)}
 .foot .end p{color:#a9acb9}
 .mail{display:inline-block;margin-top:1.75rem;color:#f2f1f5;font:300 1rem/1.7 "Manrope",system-ui,sans-serif;text-decoration:underline;text-underline-offset:.3em}
 .foot .end p.bp{margin:1.25rem -2rem 0;white-space:nowrap;font:300 clamp(.72rem,3.3vw,.9rem)/1.5 "Manrope",system-ui,sans-serif;letter-spacing:.04em}
@@ -155,7 +153,7 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .pair .open img,.f.h .open img,.f.n .open img{width:100%;max-height:none}
 @media (min-width:701px){.pair{padding:0 3%;gap:4%}.f.h{width:54%}.f.n{width:32%}}
 @media (max-width:700px){.pair .f{width:94%}.f.h{width:86%}.f.n{width:72%}}
-.end .vc{margin:1.75rem 0 0;font:300 .85rem/1.4 "Manrope",system-ui,sans-serif;letter-spacing:.04em;color:#a9acb9;opacity:0;transition:opacity .6s ease}
+.end .vc{margin:2.25rem 0 0;font:300 .85rem/1.4 "Manrope",system-ui,sans-serif;letter-spacing:.04em;color:#a9acb9;opacity:0;transition:opacity .6s ease}
 .end .vc.on{opacity:1}
 .vc b{font-weight:400;color:#f2f1f5;margin-left:.4em}
 @media (prefers-reduced-motion:reduce){.hero h1 span i{animation:none}.f{opacity:1;transition:none}}
