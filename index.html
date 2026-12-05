@@ -288,7 +288,7 @@ document.addEventListener("contextmenu",no);document.addEventListener("dragstart
 var bk=document.createElement("div");bk.setAttribute("aria-hidden","true");bk.style.cssText="position:fixed;inset:0;z-index:99;background:#000;display:none";document.body.appendChild(bk);
 function black(){bk.style.display="block";clearTimeout(bk.t);bk.t=setTimeout(function(){bk.style.display="none"},2000)}
 document.addEventListener("keydown",function(e){if(e.metaKey&&e.shiftKey&&/^[3-6s]$/i.test(e.key))black()});
-document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"){black();try{navigator.clipboard.writeText("")}catch(x){}}})})();
+document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"){black();try{navigator.clipboard.writeText("").catch(function(){})}catch(x){}}})})();
 </script>
 </body>
 </html>
