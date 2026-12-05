@@ -157,6 +157,12 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 @media (max-width:700px){.pair .f{width:94%}.f.h{width:86%}.f.n{width:72%}}
 /* Phones: photos run edge to edge */
 @media (max-width:700px){.f,.a,.b,.c,.g,.h,.n,.pair .f,.f.h,.f.n{width:100%!important;margin-left:0!important;margin-right:0!important}.pair{padding:0}.open,.pair .open,.f.h .open,.f.n .open{width:100%;max-width:100%}.open img,.pair .open img,.f.h .open img,.f.n .open img{width:100%;max-width:100%;max-height:none;box-shadow:none}}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100vw;margin:0 0 clamp(5rem,18vh,11rem);padding:0}
+.thumbs button{display:block;padding:0;margin:0;border:0;background:#14151b;aspect-ratio:1;overflow:hidden;cursor:zoom-in}
+.thumbs img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .5s ease}
+.thumbs button:hover img{transform:scale(calc(var(--z,1)*1.06))}
+.thumbs button:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.thumbs img{transition:none}}
 .end .vc{margin:2.25rem 0 0;font:300 .85rem/1.4 "Manrope",system-ui,sans-serif;letter-spacing:.04em;color:#a9acb9;opacity:0;transition:opacity .6s ease}
 .end .vc.on{opacity:1}
 .vc b{font-weight:400;color:#f2f1f5;margin-left:.4em}
@@ -194,6 +200,7 @@ var im=c.querySelector("img");if(im){im.loading="eager";im.setAttribute("fetchpr
 <h1><span><i>Light, colour,</i></span><span><i>and the details</i></span><span><i>in between.</i></span></h1></div>
 </header>
 <p class="intro">Photographs of waterfront nights, small wild things, and the textures most people walk past.</p>
+<div class="thumbs" id="th" aria-label="All photographs"></div>
 <main id="g"></main>
 <footer class="foot"><h2 class="ty">Thank you!</h2><p class="note">I appreciate your consideration and time in viewing these photos. Please keep in mind that the future goal is to have photos from 10 different hot spots around British Columbia for the first phase of the series. These photos are an example of the style, composition, colour and vibrance to expect from future photos.</p>
 <img class="sig" src="images/signature.png" width="600" height="217" alt="Signature" loading="lazy">
@@ -233,8 +240,14 @@ figs.forEach(f=>{const r=f.getBoundingClientRect();const o=r.top+r.height/2-vh/2
 f.firstChild.style.transform="translate3d(0,"+(-(r.top+r.height/2-vh/2)*f.dataset.s)+"px,0)"});
 const on=y>vh*.7&&bd<vh*.55;setBg(on?best:-1);if(on&&!still){const sh=Math.max(-vh*.1,Math.min(vh*.1,bo*.12));bl.forEach(b=>b.style.transform="translate3d(0,"+sh+"px,0) scale(1.05)")}}
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});addEventListener("resize",update);update();
+const th=document.getElementById("th");
+const CROP={1:"30% 40%",3:"50% 50%",4:"62% 30%|1.35",5:"52% 50%",6:"45% 60%",7:"72% 50%",8:"52% 50%",9:"28% 50%",10:"50% 35%",11:"28% 45%|1.2",12:"50% 30%",13:"50% 52%",14:"48% 50%",16:"50% 45%",17:"62% 58%|1.5",18:"50% 50%",19:"50% 38%|1.1",20:"25% 62%",22:"45% 50%",23:"50% 42%",24:"50% 30%",26:"50% 45%",27:"50% 40%|1.15"};
+ROWS.flat().forEach(([i])=>{const m=IM[i],[pos,z]=(CROP[i]||"50% 50%").split("|"),w=m.s.find(x=>x*m.h/m.w>=600)||m.s[m.s.length-1];
+const b=document.createElement("button");b.type="button";b.className="open";b.dataset.i=i-1;b.setAttribute("aria-label","View "+T[i-1]+" full size");
+b.innerHTML='<img src="'+url(i,w)+'" alt="" loading="lazy" decoding="async" style="object-position:'+pos+';transform-origin:'+pos+';--z:'+(z||1)+'">';th.appendChild(b)});
 const lb=document.getElementById("lb"),li=lb.querySelector("img");let last=null;
-g.addEventListener("click",e=>{const b=e.target.closest(".open");if(!b)return;last=b;li.src=full(+b.dataset.i+1);li.alt=T[b.dataset.i];lb.classList.add("on")});
+function openLb(e){const b=e.target.closest(".open");if(!b)return;last=b;li.src=full(+b.dataset.i+1);li.alt=T[b.dataset.i];lb.classList.add("on")}
+g.addEventListener("click",openLb);th.addEventListener("click",openLb);
 function close(){lb.classList.remove("on");if(last)last.focus()}
 lb.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});
 </script>
