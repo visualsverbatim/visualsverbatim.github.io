@@ -163,6 +163,11 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .thumbs button:hover img{transform:scale(calc(var(--z,1)*1.06))}
 .thumbs button:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.thumbs img{transition:none}}
+.sl.ms{position:relative}
+.thumbs.mos{position:absolute;left:0;right:0;top:6.9%;bottom:6.9%;width:auto;height:auto;margin:0;grid-template-rows:repeat(5,minmax(0,1fr))}
+.slides.full{-webkit-mask-image:none;mask-image:none}
+.thumbs.mos button{aspect-ratio:auto;min-height:0}
+.hero .thumbs.mos img{position:static;inset:auto;width:100%;height:100%;object-fit:cover}
 .end .vc{margin:2.25rem 0 0;font:300 .85rem/1.4 "Manrope",system-ui,sans-serif;letter-spacing:.04em;color:#a9acb9;opacity:0;transition:opacity .6s ease}
 .end .vc.on{opacity:1}
 .vc b{font-weight:400;color:#f2f1f5;margin-left:.4em}
@@ -189,18 +194,12 @@ fit();addEventListener("resize",fit);addEventListener("load",fit);if(document.fo
 addEventListener("scroll",chk,{passive:true});chk()})();
 </script>
 <header class="hero">
-<div class="slides" id="heroimg" tabindex="0" aria-label="Featured photographs, swipe to change"><div class="sl"><img src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" alt="A moss-covered rock in a flowing forest stream" style="object-position:50% 38%" fetchpriority="high" decoding="async"></div><div class="sl"><img src="images/10-fire-in-the-stream-1200.webp" srcset="images/10-fire-in-the-stream-640.webp 640w,images/10-fire-in-the-stream-1200.webp 1200w,images/10-fire-in-the-stream-1728.webp 1728w" sizes="100vw" alt="Fire in the stream: sunset colours in flowing water" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/13-crimson-1200.webp" srcset="images/13-crimson-640.webp 640w,images/13-crimson-1200.webp 1200w,images/13-crimson-1493.webp 1493w" sizes="100vw" alt="Crimson rose on a teal ground" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/16-canopy-1200.webp" srcset="images/16-canopy-640.webp 640w,images/16-canopy-1200.webp 1200w,images/16-canopy-1568.webp 1568w" sizes="100vw" alt="Looking up through bare trees into a teal sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/26-red-sky-woods-981.webp" srcset="images/26-red-sky-woods-640.webp 640w,images/26-red-sky-woods-981.webp 981w" sizes="100vw" alt="Bare trees under a red sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div></div>
-<script>
-(function(){var t=document.getElementById("heroimg");if(!t)return;var k=t.children,n=Math.floor(Math.random()*k.length),c=k[n];
-if(n>0){t.insertBefore(c,t.firstChild)}
-var im=c.querySelector("img");if(im){im.loading="eager";im.setAttribute("fetchpriority","high")}})();
-</script>
-<div class="dots" role="tablist" aria-label="Choose photo"><button type="button" role="tab" aria-label="Photo 1"></button><button type="button" role="tab" aria-label="Photo 2"></button><button type="button" role="tab" aria-label="Photo 3"></button><button type="button" role="tab" aria-label="Photo 4"></button><button type="button" role="tab" aria-label="Photo 5"></button></div>
+<div class="slides" id="heroimg" tabindex="0" aria-label="Featured photographs, swipe to change"><div class="sl ms"><div class="thumbs mos" id="mos" aria-label="All photographs"></div></div><div class="sl"><img src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" alt="A moss-covered rock in a flowing forest stream" style="object-position:50% 38%" fetchpriority="high" decoding="async"></div><div class="sl"><img src="images/10-fire-in-the-stream-1200.webp" srcset="images/10-fire-in-the-stream-640.webp 640w,images/10-fire-in-the-stream-1200.webp 1200w,images/10-fire-in-the-stream-1728.webp 1728w" sizes="100vw" alt="Fire in the stream: sunset colours in flowing water" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/13-crimson-1200.webp" srcset="images/13-crimson-640.webp 640w,images/13-crimson-1200.webp 1200w,images/13-crimson-1493.webp 1493w" sizes="100vw" alt="Crimson rose on a teal ground" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/16-canopy-1200.webp" srcset="images/16-canopy-640.webp 640w,images/16-canopy-1200.webp 1200w,images/16-canopy-1568.webp 1568w" sizes="100vw" alt="Looking up through bare trees into a teal sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/26-red-sky-woods-981.webp" srcset="images/26-red-sky-woods-640.webp 640w,images/26-red-sky-woods-981.webp 981w" sizes="100vw" alt="Bare trees under a red sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div></div>
+<div class="dots" role="tablist" aria-label="Choose photo"><button type="button" role="tab" aria-label="All photos"></button><button type="button" role="tab" aria-label="Photo 1"></button><button type="button" role="tab" aria-label="Photo 2"></button><button type="button" role="tab" aria-label="Photo 3"></button><button type="button" role="tab" aria-label="Photo 4"></button><button type="button" role="tab" aria-label="Photo 5"></button></div>
 <div class="t">
 <h1><span><i>Light, colour,</i></span><span><i>and the details</i></span><span><i>in between.</i></span></h1></div>
 </header>
 <p class="intro">Photographs of waterfront nights, small wild things, and the textures most people walk past.</p>
-<div class="thumbs" id="th" aria-label="All photographs"></div>
 <main id="g"></main>
 <footer class="foot"><h2 class="ty">Thank you!</h2><p class="note">I appreciate your consideration and time in viewing these photos. Please keep in mind that the future goal is to have photos from 10 different hot spots around British Columbia for the first phase of the series. These photos are an example of the style, composition, colour and vibrance to expect from future photos.</p>
 <img class="sig" src="images/signature.png" width="600" height="217" alt="Signature" loading="lazy">
@@ -240,14 +239,14 @@ figs.forEach(f=>{const r=f.getBoundingClientRect();const o=r.top+r.height/2-vh/2
 f.firstChild.style.transform="translate3d(0,"+(-(r.top+r.height/2-vh/2)*f.dataset.s)+"px,0)"});
 const on=y>vh*.7&&bd<vh*.55;setBg(on?best:-1);if(on&&!still){const sh=Math.max(-vh*.1,Math.min(vh*.1,bo*.12));bl.forEach(b=>b.style.transform="translate3d(0,"+sh+"px,0) scale(1.05)")}}
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});addEventListener("resize",update);update();
-const th=document.getElementById("th");
 const CROP={1:"30% 40%",3:"50% 50%",4:"62% 30%|1.35",5:"52% 50%",6:"45% 60%",7:"72% 50%",8:"52% 50%",9:"28% 50%",10:"50% 35%",11:"28% 45%|1.2",12:"50% 30%",13:"50% 52%",14:"48% 50%",16:"50% 45%",17:"62% 58%|1.5",18:"50% 50%",19:"50% 38%|1.1",20:"25% 62%",22:"45% 50%",23:"50% 42%",24:"50% 30%",26:"50% 45%",27:"50% 40%|1.15",28:"47% 11%|1.6",29:"40% 30%"};
-ROWS.flat().forEach(([i])=>{const m=IM[i],[pos,z]=(CROP[i]||"50% 50%").split("|"),w=m.s.find(x=>x*m.h/m.w>=600)||m.s[m.s.length-1];
+const mos=document.getElementById("mos");
+[[mos,"eager"]].forEach(([box,ld])=>ROWS.flat().forEach(([i])=>{const m=IM[i],[pos,z]=(CROP[i]||"50% 50%").split("|"),w=m.s.find(x=>x*m.h/m.w>=600)||m.s[m.s.length-1];
 const b=document.createElement("button");b.type="button";b.className="open";b.dataset.i=i-1;b.setAttribute("aria-label","View "+T[i-1]+" full size");
-b.innerHTML='<img src="'+url(i,w)+'" alt="" loading="lazy" decoding="async" style="object-position:'+pos+';transform-origin:'+pos+';--z:'+(z||1)+'">';th.appendChild(b)});
+b.innerHTML='<img src="'+url(i,w)+'" alt="" loading="'+ld+'" decoding="async" style="object-position:'+pos+';transform-origin:'+pos+';--z:'+(z||1)+'">';box.appendChild(b)}));
 const lb=document.getElementById("lb"),li=lb.querySelector("img");let last=null;
 function openLb(e){const b=e.target.closest(".open");if(!b)return;last=b;li.src=full(+b.dataset.i+1);li.alt=T[b.dataset.i];lb.classList.add("on")}
-g.addEventListener("click",openLb);th.addEventListener("click",openLb);
+g.addEventListener("click",openLb);mos.addEventListener("click",openLb);
 function close(){lb.classList.remove("on");if(last)last.focus()}
 lb.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});
 </script>
@@ -267,7 +266,7 @@ addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts&&d
 <script>
 (function(){var tr=document.getElementById("heroimg"),ds=[].slice.call(document.querySelectorAll(".dots button"));if(!tr||!ds.length)return;
 function cur(){return Math.round(tr.scrollLeft/tr.clientWidth)}
-function mark(){var c=cur();ds.forEach(function(d,i){d.classList.toggle("on",i===c);d.setAttribute("aria-selected",i===c)})}
+function mark(){var c=cur();tr.classList.toggle("full",c===0);ds.forEach(function(d,i){d.classList.toggle("on",i===c);d.setAttribute("aria-selected",i===c)})}
 ds.forEach(function(d,i){d.addEventListener("click",function(){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})})});
 tr.addEventListener("scroll",mark,{passive:true});addEventListener("resize",mark);
 tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=Math.max(0,Math.min(ds.length-1,cur()+(e.key==="ArrowRight"?1:-1)));tr.scrollTo({left:n*tr.clientWidth,behavior:"smooth"})}});
