@@ -51,6 +51,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.brand,.brand *{transition:none!important}}
 .hero{background:var(--bg)!important;position:relative;height:calc(100svh - var(--bh,100px));min-height:480px;overflow:hidden;color:#fff;background:#0b0c12}
 .slides{position:absolute;inset:-8% 0;height:116%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;will-change:transform}
+.slides{display:block;overflow:hidden;scroll-snap-type:none}.sl{position:absolute;inset:0;width:100%;height:100%;flex:none;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s}.sl.on{opacity:1;visibility:visible;transition:opacity 1.1s ease,visibility 0s}.hero .sl.rm img{position:relative;z-index:1;object-fit:contain}.sl.rm::before{content:"";position:absolute;inset:-12%;background:var(--u) center/cover;filter:blur(30px) brightness(.5)}@media (max-aspect-ratio:4/5){.hero .sl.rm img{object-fit:cover;object-position:50% 40%}}
 .slides::-webkit-scrollbar{display:none}
 .slides{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 60%,transparent 87%);mask-image:linear-gradient(180deg,#000 0,#000 60%,transparent 87%)}
 .sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;height:100%}
@@ -195,8 +196,8 @@ fit();addEventListener("resize",fit);addEventListener("load",fit);if(document.fo
 addEventListener("scroll",chk,{passive:true});chk()})();
 </script>
 <header class="hero">
-<div class="slides" id="heroimg" tabindex="0" aria-label="Featured photographs, swipe to change"><div class="sl"><img src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" alt="A moss-covered rock in a flowing forest stream" style="object-position:50% 38%" fetchpriority="high" decoding="async"></div><div class="sl"><img src="images/10-fire-in-the-stream-1200.webp" srcset="images/10-fire-in-the-stream-640.webp 640w,images/10-fire-in-the-stream-1200.webp 1200w,images/10-fire-in-the-stream-1728.webp 1728w" sizes="100vw" alt="Fire in the stream: sunset colours in flowing water" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/13-crimson-1200.webp" srcset="images/13-crimson-640.webp 640w,images/13-crimson-1200.webp 1200w,images/13-crimson-1493.webp 1493w" sizes="100vw" alt="Crimson rose on a teal ground" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/16-canopy-1200.webp" srcset="images/16-canopy-640.webp 640w,images/16-canopy-1200.webp 1200w,images/16-canopy-1568.webp 1568w" sizes="100vw" alt="Looking up through bare trees into a teal sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/26-red-sky-woods-981.webp" srcset="images/26-red-sky-woods-640.webp 640w,images/26-red-sky-woods-981.webp 981w" sizes="100vw" alt="Bare trees under a red sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div></div>
-<div class="dots" role="tablist" aria-label="Choose photo"><button type="button" role="tab" aria-label="Photo 1"></button><button type="button" role="tab" aria-label="Photo 2"></button><button type="button" role="tab" aria-label="Photo 3"></button><button type="button" role="tab" aria-label="Photo 4"></button><button type="button" role="tab" aria-label="Photo 5"></button></div>
+<div class="slides" id="heroimg" tabindex="0" aria-label="Featured photographs, swipe to change"><div class="sl ms on"><div class="thumbs mos" id="mos" aria-label="All photographs"></div></div><div class="sl rm" style="--u:url(images/hero-room-1-640.webp)"><img src="images/hero-room-1-1200.webp" srcset="images/hero-room-1-640.webp 640w,images/hero-room-1-1200.webp 1200w" sizes="100vw" alt="Large forest print in a bright room with a cat on a green bench" loading="eager" decoding="async"></div><div class="sl rm" style="--u:url(images/hero-room-2-640.webp)"><img src="images/hero-room-2-1200.webp" srcset="images/hero-room-2-640.webp 640w,images/hero-room-2-1200.webp 1200w" sizes="100vw" alt="Red dahlia print above a white sofa in a loft" loading="lazy" decoding="async"></div><div class="sl rm" style="--u:url(images/hero-room-3-640.webp)"><img src="images/hero-room-3-1200.webp" srcset="images/hero-room-3-640.webp 640w,images/hero-room-3-1200.webp 1200w" sizes="100vw" alt="Lions Gate Bridge print on a brick wall in a café" loading="lazy" decoding="async"></div><div class="sl rm" style="--u:url(images/hero-room-4-640.webp)"><img src="images/hero-room-4-1200.webp" srcset="images/hero-room-4-640.webp 640w,images/hero-room-4-1200.webp 1200w" sizes="100vw" alt="Stream print beside a person reading in a café" loading="lazy" decoding="async"></div><div class="sl rm" style="--u:url(images/hero-room-5-640.webp)"><img src="images/hero-room-5-1200.webp" srcset="images/hero-room-5-640.webp 640w,images/hero-room-5-1200.webp 1200w" sizes="100vw" alt="Waterfall panorama in a gallery" loading="lazy" decoding="async"></div><div class="sl rm" style="--u:url(images/hero-room-6-640.webp)"><img src="images/hero-room-6-1200.webp" srcset="images/hero-room-6-640.webp 640w,images/hero-room-6-1200.webp 1200w" sizes="100vw" alt="Pigeons and camera print in a large gallery" loading="lazy" decoding="async"></div><div class="sl rm" style="--u:url(images/hero-room-7-640.webp)"><img src="images/hero-room-7-1200.webp" srcset="images/hero-room-7-640.webp 640w,images/hero-room-7-1200.webp 1200w" sizes="100vw" alt="Dark garden statue print in a gallery" loading="lazy" decoding="async"></div><div class="sl rm" style="--u:url(images/hero-room-8-640.webp)"><img src="images/hero-room-8-1200.webp" srcset="images/hero-room-8-640.webp 640w,images/hero-room-8-1200.webp 1200w" sizes="100vw" alt="Canopy print leaning in a green room" loading="lazy" decoding="async"></div><div class="sl rm" style="--u:url(images/hero-room-9-640.webp)"><img src="images/hero-room-9-1200.webp" srcset="images/hero-room-9-640.webp 640w,images/hero-room-9-1200.webp 1200w" sizes="100vw" alt="Rose print above a white staircase" loading="lazy" decoding="async"></div></div>
+<div class="dots" role="tablist" aria-label="Choose photo"><button type="button" role="tab" aria-label="Photo 0"></button><button type="button" role="tab" aria-label="Photo 1"></button><button type="button" role="tab" aria-label="Photo 2"></button><button type="button" role="tab" aria-label="Photo 3"></button><button type="button" role="tab" aria-label="Photo 4"></button><button type="button" role="tab" aria-label="Photo 5"></button><button type="button" role="tab" aria-label="Photo 6"></button><button type="button" role="tab" aria-label="Photo 7"></button><button type="button" role="tab" aria-label="Photo 8"></button><button type="button" role="tab" aria-label="Photo 9"></button></div>
 <div class="t">
 <h1><span><i>Light, colour,</i></span><span><i>and the details</i></span><span><i>in between.</i></span></h1></div>
 </header>
@@ -243,11 +244,15 @@ figs.forEach(f=>{const r=f.getBoundingClientRect();const o=r.top+r.height/2-vh/2
 f.firstChild.style.transform="translate3d(0,"+(-(r.top+r.height/2-vh/2)*f.dataset.s)+"px,0)"});
 const on=y>vh*.7&&bd<vh*.55;setBg(on?best:-1);if(on&&!still){const sh=Math.max(-vh*.1,Math.min(vh*.1,bo*.12));bl.forEach(b=>b.style.transform="translate3d(0,"+sh+"px,0) scale(1.05)")}}
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});addEventListener("resize",update);update();
+const mos=document.getElementById("mos");
+ROWS.flat().forEach(([i])=>{const m=IM[i],[pos,z]=(CROP[i]||"50% 50%").split("|"),w=m.s.find(x=>x*m.h/m.w>=600)||m.s[m.s.length-1];
+const b=document.createElement("button");b.type="button";b.className="open";b.dataset.i=i-1;b.setAttribute("aria-label","View "+T[i-1]+" full size");
+b.innerHTML='<img src="'+url(i,w)+'" alt="" loading="eager" decoding="async" style="object-position:'+pos+';transform-origin:'+pos+';--z:'+(z||1)+'">';mos.appendChild(b)});
 const lb=document.getElementById("lb"),li=lb.querySelector("img");let last=null,cur=0;
 const btns=()=>[...g.querySelectorAll(".open")];
 function show(k){const bs=btns();cur=(k+bs.length)%bs.length;last=bs[cur];const i=+last.dataset.i;li.src=full(i+1);li.alt=T[i];document.getElementById("lbt").textContent=T[i]}
 function openLb(e){const b=e.target.closest(".open");if(!b)return;show(btns().indexOf(b));lb.classList.add("on")}
-g.addEventListener("click",openLb);
+g.addEventListener("click",openLb);mos.addEventListener("click",e=>{const b=e.target.closest(".open");if(!b)return;const k=btns().findIndex(x=>x.dataset.i===b.dataset.i);if(k<0)return;show(k);lb.classList.add("on")});
 function close(){lb.classList.remove("on");if(last)last.focus()}
 lb.addEventListener("click",e=>{if(e.target.closest(".lbn"))return;close()});
 lb.querySelector(".lp").addEventListener("click",()=>show(cur-1));lb.querySelector(".ln").addEventListener("click",()=>show(cur+1));
@@ -268,22 +273,18 @@ if(w>a){h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*a/w*.98)+"px"
 addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit()})();
 </script>
 <script>
-(function(){var tr=document.getElementById("heroimg"),ds=[].slice.call(document.querySelectorAll(".dots button"));if(!tr||!ds.length)return;
-function cur(){return Math.round(tr.scrollLeft/tr.clientWidth)}
-function mark(){var c=cur();tr.classList.toggle("full",c===0);ds.forEach(function(d,i){d.classList.toggle("on",i===c);d.setAttribute("aria-selected",i===c)})}
-ds.forEach(function(d,i){d.addEventListener("click",function(){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})})});
-tr.addEventListener("scroll",mark,{passive:true});addEventListener("resize",mark);
-tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=Math.max(0,Math.min(ds.length-1,cur()+(e.key==="ArrowRight"?1:-1)));tr.scrollTo({left:n*tr.clientWidth,behavior:"smooth"})}});
-mark();
-var still=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=0,vis=true,busy=false;
-function touch(){hold=Date.now()+10000}
-["pointerdown","wheel","keydown","touchstart"].forEach(function(ev){tr.addEventListener(ev,touch,{passive:true})});
-ds.forEach(function(d){d.addEventListener("click",touch)});
+(function(){var tr=document.getElementById("heroimg"),ds=[].slice.call(document.querySelectorAll(".dots button")),sl=[].slice.call(tr.querySelectorAll(".sl"));if(!tr||!ds.length)return;
+var c=0;
+function go(n){c=(n+sl.length)%sl.length;sl.forEach(function(x,i){x.classList.toggle("on",i===c)});tr.classList.toggle("full",c===0);ds.forEach(function(d,i){d.classList.toggle("on",i===c);d.setAttribute("aria-selected",i===c)})}
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches,hold=0,vis=true;
+function touch(){hold=Date.now()+8000}
+ds.forEach(function(d,i){d.addEventListener("click",function(){touch();go(i)})});
+tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();touch();go(c+(e.key==="ArrowRight"?1:-1))}});
+var sx=null;tr.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;touch()},{passive:true});
+tr.addEventListener("touchend",function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>40)go(c+(d<0?1:-1))});
 if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.25}).observe(tr);
-tr.style.transition="opacity .6s ease";
-function next(){if(busy)return;busy=true;var n=(cur()+1)%ds.length;tr.style.opacity=0;
-setTimeout(function(){tr.scrollTo({left:n*tr.clientWidth,behavior:"instant"});mark();tr.style.opacity=1;setTimeout(function(){busy=false},650)},620)}
-if(!still)setInterval(function(){if(document.hidden||!vis||Date.now()<hold)return;next()},6000)})();
+go(0);
+if(!still)setInterval(function(){if(document.hidden||!vis||Date.now()<hold)return;go(c+1)},2500)})();
 </script>
 <script>
 (function(){function no(e){if(e.target.closest&&e.target.closest("img,.open,#lb,.thumbs"))e.preventDefault()}
