@@ -93,7 +93,7 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .note{max-width:40ch;margin:0 auto;padding:4vh 1.5rem clamp(4rem,12vh,7rem);text-align:center;font:italic 400 clamp(1.333rem,2.2vw,1.633rem)/1.6 "Cormorant Garamond",Georgia,serif}
 #lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:var(--ov);padding:4vmin;cursor:zoom-out}
 #lb.on{display:flex}
-#lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+#lb{flex-direction:column;gap:1rem}#lbt{margin:0;color:#f2f1f5;text-align:center;font:400 clamp(1rem,3.8vw,1.35rem)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}#lb img{max-width:100%;max-height:calc(100% - 3rem);min-height:0;object-fit:contain;box-shadow:0 30px 100px rgba(0,0,0,.7)}
 @media (max-width:700px){
 .a,.b,.c,.g{width:90%;margin-left:auto;margin-right:auto}.h{width:70%}.n{width:58%;margin-left:auto;margin-right:auto}
 .pair{display:block;padding:0}.pair .f{width:80%;margin:0 auto clamp(100px,18vh,200px)}.pair .f:nth-child(2){margin-top:0}
@@ -173,7 +173,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .end .vc.on{opacity:1}
 .vc b{font-weight:400;color:#f2f1f5;margin-left:.4em}
 @media (prefers-reduced-motion:reduce){.hero h1 span i{animation:none}.f{opacity:1;transition:none}}
-</style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:0 3px;max-width:1200px;margin:0 auto clamp(4rem,12vh,8rem)}.grid3 button{display:block;padding:0;border:0;background:#14151b;aspect-ratio:1;overflow:hidden;cursor:zoom-in}.grid3 img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}.grid3 button:hover img{transform:scale(1.05)}@media(min-width:701px){.grid3{grid-template-columns:repeat(5,minmax(0,1fr))}}.lbn{position:absolute;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border:0;border-radius:50%;background:rgba(20,21,27,.55);color:#f2f1f5;font:300 2.2rem/1 Georgia,serif;padding:0 0 .25rem;cursor:pointer;display:grid;place-items:center}.lbn:hover{background:rgba(20,21,27,.85)}.lp{left:.6rem}.ln{right:.6rem}@media(min-width:701px){.lp{left:1.5rem}.ln{right:1.5rem}}.big{margin:0 auto clamp(2.5rem,7vh,4.5rem);max-width:1100px;padding:0 3px;text-align:center}.big button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.big img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;margin:0 auto}.big figcaption{margin-top:.8rem;font:400 clamp(1rem,3.4vw,1.25rem)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;color:var(--fg)}@media(max-width:700px){.grid3{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"><img class="bgl" alt=""><img class="bgl" alt=""></div>
@@ -195,8 +195,8 @@ fit();addEventListener("resize",fit);addEventListener("load",fit);if(document.fo
 addEventListener("scroll",chk,{passive:true});chk()})();
 </script>
 <header class="hero">
-<div class="slides" id="heroimg" tabindex="0" aria-label="Featured photographs, swipe to change"><div class="sl ms"><div class="thumbs mos" id="mos" aria-label="All photographs"></div></div><div class="sl"><img src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" alt="A moss-covered rock in a flowing forest stream" style="object-position:50% 38%" fetchpriority="high" decoding="async"></div><div class="sl"><img src="images/10-fire-in-the-stream-1200.webp" srcset="images/10-fire-in-the-stream-640.webp 640w,images/10-fire-in-the-stream-1200.webp 1200w,images/10-fire-in-the-stream-1728.webp 1728w" sizes="100vw" alt="Fire in the stream: sunset colours in flowing water" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/13-crimson-1200.webp" srcset="images/13-crimson-640.webp 640w,images/13-crimson-1200.webp 1200w,images/13-crimson-1493.webp 1493w" sizes="100vw" alt="Crimson rose on a teal ground" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/16-canopy-1200.webp" srcset="images/16-canopy-640.webp 640w,images/16-canopy-1200.webp 1200w,images/16-canopy-1568.webp 1568w" sizes="100vw" alt="Looking up through bare trees into a teal sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/26-red-sky-woods-981.webp" srcset="images/26-red-sky-woods-640.webp 640w,images/26-red-sky-woods-981.webp 981w" sizes="100vw" alt="Bare trees under a red sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div></div>
-<div class="dots" role="tablist" aria-label="Choose photo"><button type="button" role="tab" aria-label="All photos"></button><button type="button" role="tab" aria-label="Photo 1"></button><button type="button" role="tab" aria-label="Photo 2"></button><button type="button" role="tab" aria-label="Photo 3"></button><button type="button" role="tab" aria-label="Photo 4"></button><button type="button" role="tab" aria-label="Photo 5"></button></div>
+<div class="slides" id="heroimg" tabindex="0" aria-label="Featured photographs, swipe to change"><div class="sl"><img src="images/00-hero-moss-rock-1200.webp" srcset="images/00-hero-moss-rock-640.webp 640w,images/00-hero-moss-rock-1200.webp 1200w,images/00-hero-moss-rock-1353.webp 1353w" sizes="100vw" alt="A moss-covered rock in a flowing forest stream" style="object-position:50% 38%" fetchpriority="high" decoding="async"></div><div class="sl"><img src="images/10-fire-in-the-stream-1200.webp" srcset="images/10-fire-in-the-stream-640.webp 640w,images/10-fire-in-the-stream-1200.webp 1200w,images/10-fire-in-the-stream-1728.webp 1728w" sizes="100vw" alt="Fire in the stream: sunset colours in flowing water" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/13-crimson-1200.webp" srcset="images/13-crimson-640.webp 640w,images/13-crimson-1200.webp 1200w,images/13-crimson-1493.webp 1493w" sizes="100vw" alt="Crimson rose on a teal ground" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/16-canopy-1200.webp" srcset="images/16-canopy-640.webp 640w,images/16-canopy-1200.webp 1200w,images/16-canopy-1568.webp 1568w" sizes="100vw" alt="Looking up through bare trees into a teal sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sl"><img src="images/26-red-sky-woods-981.webp" srcset="images/26-red-sky-woods-640.webp 640w,images/26-red-sky-woods-981.webp 981w" sizes="100vw" alt="Bare trees under a red sky" style="object-position:50% 50%" loading="lazy" decoding="async"></div></div>
+<div class="dots" role="tablist" aria-label="Choose photo"><button type="button" role="tab" aria-label="Photo 1"></button><button type="button" role="tab" aria-label="Photo 2"></button><button type="button" role="tab" aria-label="Photo 3"></button><button type="button" role="tab" aria-label="Photo 4"></button><button type="button" role="tab" aria-label="Photo 5"></button></div>
 <div class="t">
 <h1><span><i>Light, colour,</i></span><span><i>and the details</i></span><span><i>in between.</i></span></h1></div>
 </header>
@@ -211,7 +211,7 @@ addEventListener("scroll",chk,{passive:true});chk()})();
 <p class="bp">Business proposal available upon request</p>
 <p class="vc" id="vcw">Visitors <b id="vc">0</b></p>
 </section></footer>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Full size photo"><img alt=""></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Full size photo"><img alt=""><p id="lbt"></p><button type="button" class="lbn lp" aria-label="Previous photo">&#8249;</button><button type="button" class="lbn ln" aria-label="Next photo">&#8250;</button></div>
 <script>
 const IM={"1":{"f":"01-spectrum-dust","w":2400,"h":1052,"s":[640,1200,1800,2400]},"3":{"f":"03-red-ground","w":1568,"h":2361,"s":[640,1200,1568]},"4":{"f":"04-burrard-inlet-blue-hour","w":2400,"h":507,"s":[640,1200,1800,2400]},"5":{"f":"05-dragonfly","w":2400,"h":1530,"s":[640,1200,1800,2400]},"6":{"f":"06-watchful","w":2333,"h":1568,"s":[640,1200,1800,2333]},"7":{"f":"07-where-the-sea-breaks","w":2400,"h":325,"s":[640,1200,1800,2400]},"8":{"f":"08-celebration-of-light","w":2400,"h":1260,"s":[640,1200,1800,2400]},"9":{"f":"09-watchers","w":2400,"h":1342,"s":[640,1200,1800,2400]},"10":{"f":"10-fire-in-the-stream","w":1728,"h":2156,"s":[640,1200,1728]},"11":{"f":"11-lions-gate","w":2324,"h":1570,"s":[640,1200,1800,2324]},"12":{"f":"12-through-the-branches","w":1295,"h":2576,"s":[640,1200,1295]},"13":{"f":"13-crimson","w":1493,"h":2464,"s":[640,1200,1493]},"14":{"f":"14-velocity","w":2400,"h":1504,"s":[640,1200,1800,2400]},"16":{"f":"16-canopy","w":1568,"h":2361,"s":[640,1200,1568]},"17":{"f":"17-devotion","w":2400,"h":1314,"s":[640,1200,1800,2400]},"18":{"f":"18-soft-focus-green","w":1473,"h":2520,"s":[640,1200,1473]},"19":{"f":"19-last-bloom","w":1419,"h":2576,"s":[640,1200,1419]},"20":{"f":"20-veil","w":1600,"h":909,"s":[640,1200,1600]},"22":{"f":"22-slow-water","w":2400,"h":421,"s":[640,1200,1800,2400]},"23":{"f":"23-ember","w":1493,"h":2464,"s":[640,1200,1493]},"24":{"f":"24-when-pigs-fly","w":601,"h":2576,"s":[601]},"26":{"f":"26-red-sky-woods","w":981,"h":1477,"s":[640,981]},"27":{"f":"27-dahlia","w":2400,"h":992,"s":[640,1200,1800,2400]},"28":{"f":"28-high-flyer","w":1308,"h":2144,"s":[640,1200,1308]},"29":{"f":"29-neon","w":1506,"h":1000,"s":[640,1200,1506]}};
 const T=["Spectrum dust","Dusk bloom","Red ground","Burrard Inlet at blue hour","Dragonfly in the petunias","Watchful","Where the sea breaks","Celebration of Light","Watchers","Fire in the stream","Lions Gate","Through the branches","Crimson","Velocity","Dusk, one lit window","Canopy","Devotion","Soft focus, green","Last bloom","Veil","Ultraviolet","Dark Waters","Ember","When Pigs Fly","","Red Sky Woods","Dahlia","High Flyer","Neon"];
@@ -222,10 +222,13 @@ const full=i=>url(i,IM[i].s[IM[i].s.length-1]);
 function pic(i,c){const m=IM[i],s=m.s;return '<img src="'+url(i,s[Math.min(1,s.length-1)])+'" srcset="'+s.map(w=>url(i,w)+" "+w+"w").join(",")+'" sizes="(max-width:700px) '+SZM[c]+","+SZ[c]+'" width="'+m.w+'" height="'+m.h+'" alt="'+T[i-1]+'" loading="lazy" decoding="async">'}
 const Z={16:"Available in 27 × 36 in and 52 × 78 in"};
 const g=document.getElementById("g");
-ROWS.forEach(r=>{const d=document.createElement("div");d.className=r.length>1?"pair":"row";
-r.forEach(([i,c,s])=>{const f=document.createElement("figure");f.className="f "+c;
-f.dataset.s=s;f.dataset.k=i-1;f.innerHTML='<div class="plx"><button class="open" data-i="'+(i-1)+'" aria-label="View '+T[i-1]+' full size">'+pic(i,c)+'</button><figcaption>'+T[i-1]+(Z[i]?'<span class="sz">'+Z[i]+'</span>':'')+'</figcaption></div>';
-d.appendChild(f)});g.appendChild(d)});
+const CROP={1:"30% 40%",3:"50% 50%",4:"62% 30%|1.35",5:"52% 50%",6:"45% 60%",7:"72% 50%",8:"52% 50%",9:"28% 50%",10:"50% 35%",11:"28% 45%|1.2",12:"50% 30%",13:"50% 52%",14:"48% 50%",16:"50% 45%",17:"62% 58%|1.5",18:"50% 50%",19:"50% 38%|1.1",20:"25% 62%",22:"45% 50%",23:"50% 42%",24:"50% 30%",26:"50% 45%",27:"50% 40%|1.15",28:"47% 11%|1.6",29:"40% 30%"};
+const BIG=[5,8,27,17,22],all=ROWS.flat().map(r=>r[0]);
+BIG.forEach(i=>{const m=IM[i],f=document.createElement("figure");f.className="big";f.innerHTML='<button type="button" class="open" data-i="'+(i-1)+'" aria-label="View '+T[i-1]+' full size"><img src="'+url(i,m.s[Math.min(2,m.s.length-1)])+'" srcset="'+m.s.map(w=>url(i,w)+" "+w+"w").join(",")+'" sizes="(max-width:1100px) 100vw,1100px" width="'+m.w+'" height="'+m.h+'" alt="'+T[i-1]+'" loading="lazy" decoding="async"></button><figcaption>'+T[i-1]+'</figcaption>';g.appendChild(f)});
+const grid=document.createElement("div");grid.className="grid3";
+all.filter(i=>!BIG.includes(i)).forEach(i=>{const[pos]=(CROP[i]||"50% 50%").split("|");const bt=document.createElement("button");bt.type="button";bt.className="open";bt.dataset.i=i-1;bt.setAttribute("aria-label","View "+T[i-1]+" full size");
+bt.innerHTML='<img src="'+url(i,IM[i].s[1]||IM[i].s[0])+'" alt="'+T[i-1]+'" loading="lazy" style="object-position:'+pos+'">';grid.appendChild(bt)});
+g.appendChild(grid);
 const hero=document.getElementById("heroimg");
 const figs=[...document.querySelectorAll(".f")];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
@@ -240,16 +243,16 @@ figs.forEach(f=>{const r=f.getBoundingClientRect();const o=r.top+r.height/2-vh/2
 f.firstChild.style.transform="translate3d(0,"+(-(r.top+r.height/2-vh/2)*f.dataset.s)+"px,0)"});
 const on=y>vh*.7&&bd<vh*.55;setBg(on?best:-1);if(on&&!still){const sh=Math.max(-vh*.1,Math.min(vh*.1,bo*.12));bl.forEach(b=>b.style.transform="translate3d(0,"+sh+"px,0) scale(1.05)")}}
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});addEventListener("resize",update);update();
-const CROP={1:"30% 40%",3:"50% 50%",4:"62% 30%|1.35",5:"52% 50%",6:"45% 60%",7:"72% 50%",8:"52% 50%",9:"28% 50%",10:"50% 35%",11:"28% 45%|1.2",12:"50% 30%",13:"50% 52%",14:"48% 50%",16:"50% 45%",17:"62% 58%|1.5",18:"50% 50%",19:"50% 38%|1.1",20:"25% 62%",22:"45% 50%",23:"50% 42%",24:"50% 30%",26:"50% 45%",27:"50% 40%|1.15",28:"47% 11%|1.6",29:"40% 30%"};
-const mos=document.getElementById("mos");
-[[mos,"eager"]].forEach(([box,ld])=>ROWS.flat().forEach(([i])=>{const m=IM[i],[pos,z]=(CROP[i]||"50% 50%").split("|"),w=m.s.find(x=>x*m.h/m.w>=600)||m.s[m.s.length-1];
-const b=document.createElement("button");b.type="button";b.className="open";b.dataset.i=i-1;b.setAttribute("aria-label","View "+T[i-1]+" full size");
-b.innerHTML='<img src="'+url(i,w)+'" alt="" loading="'+ld+'" decoding="async" style="object-position:'+pos+';transform-origin:'+pos+';--z:'+(z||1)+'">';box.appendChild(b)}));
-const lb=document.getElementById("lb"),li=lb.querySelector("img");let last=null;
-function openLb(e){const b=e.target.closest(".open");if(!b)return;last=b;li.src=full(+b.dataset.i+1);li.alt=T[b.dataset.i];lb.classList.add("on")}
-g.addEventListener("click",openLb);mos.addEventListener("click",openLb);
+const lb=document.getElementById("lb"),li=lb.querySelector("img");let last=null,cur=0;
+const btns=()=>[...g.querySelectorAll(".open")];
+function show(k){const bs=btns();cur=(k+bs.length)%bs.length;last=bs[cur];const i=+last.dataset.i;li.src=full(i+1);li.alt=T[i];document.getElementById("lbt").textContent=T[i]}
+function openLb(e){const b=e.target.closest(".open");if(!b)return;show(btns().indexOf(b));lb.classList.add("on")}
+g.addEventListener("click",openLb);
 function close(){lb.classList.remove("on");if(last)last.focus()}
-lb.addEventListener("click",close);addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});
+lb.addEventListener("click",e=>{if(e.target.closest(".lbn"))return;close()});
+lb.querySelector(".lp").addEventListener("click",()=>show(cur-1));lb.querySelector(".ln").addEventListener("click",()=>show(cur+1));
+let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});
 </script>
 <script>
 (function(){var w=document.getElementById("vcw"),n=document.getElementById("vc");
