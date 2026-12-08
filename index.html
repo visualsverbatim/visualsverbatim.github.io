@@ -67,7 +67,7 @@ html{scroll-behavior:smooth}
 .hero .t{position:absolute;z-index:2;left:clamp(1.25rem,6vw,6rem);right:1.25rem;bottom:clamp(5rem,21vh,12.5rem);pointer-events:none}
 .hero small{display:block;font-size:.95rem;letter-spacing:.08em;opacity:.85;margin-bottom:1rem}
 .hero h1{margin:0;font:400 calc((clamp(3.3rem,11vw,10rem) + 1pt)*1.6)/.95 "Herr Von Muellerhoff","Cormorant Garamond",cursive;letter-spacing:0;color:#f1efe9;text-shadow:0 2px 4px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4)}
-.hero h1 span{display:block;overflow:hidden;padding:0 .1em .3em .05em;margin-bottom:-.22em}
+.hero h1 span{display:block;overflow:hidden;padding:.28em .1em .3em .05em;margin-top:-.28em;margin-bottom:-.22em}
 .hero h1 span i{display:block;white-space:nowrap;font-style:normal;animation:up 1.3s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 span:nth-child(2) i{animation-delay:.18s}.hero h1 span:nth-child(3) i{animation-delay:.36s}
 @keyframes up{from{transform:translateY(105%)}to{transform:none}}
@@ -117,6 +117,7 @@ figcaption{text-align:center;margin-top:1.75rem;padding:.35em 1em;font:italic 60
 .f{display:block}
 .plx{display:flex;flex-direction:column;align-items:center}
 .open{width:auto;max-width:100%}
+@media (max-width:700px){.hero .t{bottom:3.4rem;left:1.25rem;text-align:left}.hero h1{font-size:calc((3.3rem + 1pt)*1.5)}}
 /* Tablets and small laptops (701px to 1100px) */
 @media (min-width:701px) and (max-width:1100px){
 .a,.b,.c,.g{width:88%}.h{width:56%}.n{width:42%}
